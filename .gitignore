@@ -1,0 +1,14 @@
+# Packaged builds
+*.zip
+dist/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Node (the test suite has no dependencies, but just in case)
+node_modules/
+npm-debug.log*

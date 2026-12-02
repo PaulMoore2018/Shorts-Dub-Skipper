@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shorts Dub Skipper — settings</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      body { max-width: 620px; margin: 0 auto; }
+      .body { padding: 20px 22px 40px; }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <img src="../icons/icon48.png" alt="" />
+      <h1>Shorts Dub Skipper</h1>
+      <label class="switch">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="body">
+      <h2>Behaviour</h2>
+
+      <div class="field">
+        <label for="mode">When to skip a Short</label>
+        <select id="mode">
+          <option value="playing-dub">Only when a dub is the track being played</option>
+          <option value="any-dub">Whenever the Short offers a dub track at all</option>
+        </select>
+        <p class="hint">
+          The first option is the one you want in almost every case: it skips the Shorts where
+          you would actually hear a synthetic voice. The second is stricter and will also skip
+          Shorts where YouTube correctly gave you the original audio.
+        </p>
+      </div>
+
+      <div class="check">
+        <input type="checkbox" id="skipUnknown" />
+        <div>
+          <label for="skipUnknown">Also skip Shorts that can't be classified</label>
+          <p class="hint">
+            Off by default. Leaving it off means the occasional dub gets through; turning it on
+            risks skipping Shorts that were never dubbed.
+          </p>
+        </div>
+      </div>
+
+      <div class="check">
+        <input type="checkbox" id="ignoreLowConfidence" />
+        <div>
+          <label for="ignoreLowConfidence">Ignore weak guesses from track ids</label>
+          <p class="hint">
+            Track ids like <code>en-US.10</code> hint at a dub and <code>es-US.4</code> at the
+            original, but that pattern is undocumented. Recommended on, so only the
+            <code>acont=dubbed</code> URL tag and the track name are trusted.
+          </p>
+        </div>
+      </div>
+
+      <div class="check">
+        <input type="checkbox" id="muteWhileDeciding" />
+        <div>
+          <label for="muteWhileDeciding">Mute while deciding</label>
+          <p class="hint">
+            Prevents a split second of dubbed audio, at the cost of briefly toggling YouTube's
+            own mute state.
+          </p>
+        </div>
+      </div>
+
+      <div class="check">
+        <input type="checkbox" id="showToast" />
+        <div>
+          <label for="showToast">Show a message when a Short is skipped</label>
+        </div>
+      </div>
+
+      <h2>Timing</h2>
+
+      <div class="field">
+        <label for="skipDelayMs">Pause before scrolling (ms)</label>
+        <input type="number" id="skipDelayMs" min="0" max="3000" step="50" />
+        <p class="hint">0 jumps instantly. 150 or so feels less abrupt.</p>
+      </div>
+
+      <div class="field">
+        <label for="decisionTimeoutMs">Give up deciding after (ms)</label>
+        <input type="number" id="decisionTimeoutMs" min="300" max="6000" step="100" />
+        <p class="hint">
+          How long to wait for the audio-track data before leaving the Short alone.
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="maxConsecutiveSkips">Stop after this many skips in a row</label>
+        <input type="number" id="maxConsecutiveSkips" min="1" max="200" step="1" />
+        <p class="hint">
+          A safety net for a dub-heavy feed. Scrolling or pressing a key resumes it.
+        </p>
+      </div>
+
+      <h2>Never skip these channels</h2>
+      <div class="field">
+        <textarea
+          id="allowChannels"
+          placeholder="One per line — a channel name, an @handle, or a channel id"
+        ></textarea>
+        <p class="hint">Matched against the Short's channel name and channel id.</p>
+      </div>
+
+      <h2>Troubleshooting</h2>
+      <div class="check">
+        <input type="checkbox" id="debug" />
+        <div>
+          <label for="debug">Log decisions to the console</label>
+          <p class="hint">
+            Open DevTools on a Shorts page to see each Short's audio tracks and why it was
+            skipped or kept. Useful if detection looks wrong.
+          </p>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="primary" id="save">Save</button>
+        <button id="reset">Restore defaults</button>
+        <span class="saved" id="saved"></span>
+      </div>
+    </div>
+
+    <script src="../src/decide.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

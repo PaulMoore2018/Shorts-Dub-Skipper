@@ -1,0 +1,19 @@
+{
+  "name": "yt-shorts-dub-skipper",
+  "version": "1.7.0",
+  "description": "Chrome/Brave extension that scrolls past YouTube Shorts playing an AI auto-dubbed audio track.",
+  "private": true,
+  "scripts": {
+    "test": "node test/run-tests.js",
+    "build:store": "mkdir -p dist && rm -f \"dist/store-$npm_package_version.zip\" && zip -r -q \"dist/store-$npm_package_version.zip\" manifest.json src ui icons -x \"*.DS_Store\" && echo \"wrote dist/store-$npm_package_version.zip\""
+  },
+  "keywords": [
+    "chrome-extension",
+    "brave",
+    "youtube",
+    "shorts",
+    "auto-dub",
+    "manifest-v3"
+  ],
+  "license": "MIT"
+}

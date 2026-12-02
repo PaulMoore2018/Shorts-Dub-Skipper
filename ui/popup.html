@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      body { width: 310px; }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <img src="../icons/icon48.png" alt="" />
+      <h1>Shorts Dub Skipper</h1>
+      <label class="switch" title="Enable or disable skipping">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="body">
+      <div class="stats">
+        <div class="stat"><b id="today">0</b><span>skipped today</span></div>
+        <div class="stat"><b id="total">0</b><span>skipped overall</span></div>
+      </div>
+
+      <div class="field" style="margin-top: 16px">
+        <label for="mode">When to skip</label>
+        <select id="mode">
+          <option value="playing-dub">A dub is playing</option>
+          <option value="any-dub">The Short offers any dub</option>
+        </select>
+        <p class="hint" id="modeHint"></p>
+      </div>
+
+      <h2>Last skips</h2>
+      <ul class="recent" id="recent"></ul>
+      <p class="empty" id="recentEmpty">Nothing skipped yet.</p>
+
+      <div class="row">
+        <button id="options">All settings</button>
+        <button id="clear">Reset counts</button>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

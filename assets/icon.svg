@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Shorts Dub Skipper icon">
+  <title>Shorts Dub Skipper</title>
+  <!-- Solid accent fill so the icon stays legible on both light and dark
+       browser toolbars, and bold forms so it survives being drawn at 16px. -->
+  <rect width="128" height="128" rx="30" fill="#e83a3a"/>
+  <g fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 40 L64 68 L94 40"/>
+    <path d="M34 76 L64 104 L94 76"/>
+  </g>
+</svg>

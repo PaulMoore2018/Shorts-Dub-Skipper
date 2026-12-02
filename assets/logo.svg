@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Shorts Dub Skipper logo">
+  <title>Shorts Dub Skipper</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d1d21"/>
+      <stop offset="1" stop-color="#101012"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- the Short itself: a tall frame -->
+  <rect x="166" y="96" width="180" height="300" rx="30"
+        fill="none" stroke="#3a3a42" stroke-width="14"/>
+
+  <!-- skip: two chevrons travelling down the frame -->
+  <g fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M212 172 L256 212 L300 172" opacity="0.45"/>
+    <path d="M212 244 L256 284 L300 244"/>
+  </g>
+
+  <!-- the dub, refused -->
+  <g transform="translate(352 348)">
+    <circle cx="0" cy="0" r="62" fill="#e83a3a"/>
+    <path d="M-30 -8 h60 M-30 -8 a30 30 0 0 1 60 0 M-30 -8 a30 30 0 0 0 60 0"
+          fill="none" stroke="#ffffff" stroke-width="0"/>
+    <!-- speech bubble -->
+    <path d="M-30 -22 h60 a10 10 0 0 1 10 10 v22 a10 10 0 0 1 -10 10 h-34 l-16 14 v-14 h-10 a10 10 0 0 1 -10 -10 v-22 a10 10 0 0 1 10 -10 z"
+          fill="#ffffff"/>
+    <!-- struck through -->
+    <path d="M-34 22 L34 -30" stroke="#121214" stroke-width="13" stroke-linecap="round"/>
+  </g>
+</svg>
